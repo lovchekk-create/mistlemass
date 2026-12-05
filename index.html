@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MISTLEMASS — Make Every Day Feel Like Christmas</title>
+    <meta name="description" content="Enter the Mistletoe Mass. The ultimate Christmas experience on Solana.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Sound Toggle -->
+    <button id="sound-toggle" class="sound-toggle" aria-label="Toggle sound">
+        <svg class="sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+        <svg class="sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+    </button>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">MISTLEMASS</a>
+            <div class="nav-links">
+                <a href="#hero" class="nav-link">HOME</a>
+                <a href="#experience" class="nav-link">THE EXPERIENCE</a>
+                <a href="#countdown" class="nav-link">COUNTDOWN</a>
+                <a href="#gifts" class="nav-link">GIFTS</a>
+                <a href="#token" class="nav-link">TOKEN</a>
+                <a href="#community" class="nav-link">COMMUNITY</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="title-line">MISTLEMASS</span>
+            </h1>
+            <p class="hero-tagline">MAKE EVERY DAY FEEL LIKE CHRISTMAS</p>
+            <div class="hero-buttons">
+                <a href="#experience" class="btn btn-primary">ENTER THE SEASON</a>
+                <a href="#token" class="btn btn-secondary">BUY $MISTLE</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-line"></div>
+            <span>SCROLL</span>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience-section">
+        <div class="section-header">
+            <h2 class="section-title">WELCOME TO THE MISTLEMASS</h2>
+            <p class="section-subtitle">An interactive winter universe</p>
+        </div>
+        <div class="experience-canvas-container">
+            <canvas id="experience-canvas"></canvas>
+            <div class="experience-hint">
+                <p>Move your cursor to explore</p>
+                <p>Click gifts to open them</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section id="countdown" class="countdown-section">
+        <div class="countdown-bg"></div>
+        <div class="countdown-content">
+            <h2 class="countdown-title">THE MAGIC IS COUNTING DOWN</h2>
+            <div class="countdown-timer" id="countdown-timer">
+                <div class="countdown-item">
+                    <span class="countdown-value" id="days">000</span>
+                    <span class="countdown-label">DAYS</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="hours">00</span>
+                    <span class="countdown-label">HOURS</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="minutes">00</span>
+                    <span class="countdown-label">MINUTES</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="seconds">00</span>
+                    <span class="countdown-label">SECONDS</span>
+                </div>
+            </div>
+            <p class="countdown-date">DECEMBER 25, 2026</p>
+        </div>
+    </section>
+
+    <!-- Gift Room Section -->
+    <section id="gifts" class="gifts-section">
+        <div class="section-header">
+            <h2 class="section-title">THE MISTLEMASS GIFT ROOM</h2>
+            <p class="section-subtitle">Six mysterious gifts await</p>
+        </div>
+        <div class="gifts-grid">
+            <div class="gift-card" data-gift="1">
+                <div class="gift-box gift-chrome">
+                    <div class="gift-lid"></div>
+                    <div class="gift-body"></div>
+                    <div class="gift-ribbon"></div>
+                    <div class="gift-bow"></div>
+                </div>
+                <div class="gift-reveal">
+                    <h3>Chrome Elegance</h3>
+                    <p>The season's most reflective treasure</p>
+                </div>
+            </div>
+            <div class="gift-card" data-gift="2">
+                <div class="gift-box gift-black">
+                    <div class="gift-lid"></div>
+                    <div class="gift-body"></div>
+                    <div class="gift-ribbon"></div>
+                    <div class="gift-bow"></div>
+                </div>
+                <div class="gift-reveal">
+                    <h3>Midnight Ice</h3>
+                    <p>Dark luxury meets frozen beauty</p>
+                </div>
+            </div>
+            <div class="gift-card" data-gift="3">
+                <div class="gift-box gift-red">
+                    <div class="gift-lid"></div>
+                    <div class="gift-body"></div>
+                    <div class="gift-ribbon"></div>
+                    <div class="gift-bow"></div>
+                </div>
+                <div class="gift-reveal">
+                    <h3>Velvet Passion</h3>
+                    <p>Deep red sophistication</p>
+                </div>
+            </div>
+            <div class="gift-card" data-gift="4">
+                <div class="gift-box gift-glass">
+                    <div class="gift-lid"></div>
+                    <div class="gift-body"></div>
+                    <div class="gift-ribbon"></div>
+                    <div class="gift-bow"></div>
+                </div>
+                <div class="gift-reveal">
+                    <h3>Frozen Glass</h3>
+                    <p>Transparency in its purest form</p>
+                </div>
+            </div>
+            <div class="gift-card" data-gift="5">
+                <div class="gift-box gift-star">
+                    <div class="gift-lid"></div>
+                    <div class="gift-body"></div>
+                    <div class="gift-ribbon"></div>
+                    <div class="gift-bow"></div>
+                    <div class="gift-star-icon">★</div>
+                </div>
+                <div class="gift-reveal">
+                    <h3>Silver Star</h3>
+                    <p>A guiding light in the winter night</p>
+                </div>
+            </div>
+            <div class="gift-card" data-gift="6">
+                <div class="gift-box gift-signature">
+                    <div class="gift-lid"></div>
+                    <div class="gift-body"></div>
+                    <div class="gift-ribbon"></div>
+                    <div class="gift-bow"></div>
+                    <div class="gift-logo">M</div>
+                </div>
+                <div class="gift-reveal">
+                    <h3>MISTLEMASS Signature</h3>
+                    <p>The ultimate Christmas experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Token Section -->
+    <section id="token" class="token-section">
+        <div class="token-bg"></div>
+        <div class="token-content">
+            <h2 class="token-title">THE HEART OF THE SEASON</h2>
+            <div class="token-info">
+                <div class="token-row">
+                    <span class="token-label">PROJECT</span>
+                    <span class="token-value">MISTLEMASS</span>
+                </div>
+                <div class="token-row">
+                    <span class="token-label">TOKEN</span>
+                    <span class="token-value">$MISTLE</span>
+                </div>
+                <div class="token-row">
+                    <span class="token-label">NETWORK</span>
+                    <span class="token-value">SOLANA</span>
+                </div>
+                <div class="token-row contract-row">
+                    <span class="token-label">CONTRACT ADDRESS</span>
+                    <div class="contract-wrapper">
+                        <code class="contract-address" id="contract-address">[INSERT CONTRACT ADDRESS]</code>
+                        <button class="copy-btn" id="copy-contract" aria-label="Copy contract address">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="token-buttons">
+                <a href="#" class="btn btn-primary btn-large" id="buy-btn">BUY $MISTLE</a>
+                <a href="#" class="btn btn-secondary btn-large" id="chart-btn">VIEW CHART</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="section-header">
+            <h2 class="section-title">CHRISTMAS VISUAL GALLERY</h2>
+            <p class="section-subtitle">A universe of winter wonder</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item gallery-large">
+                <div class="gallery-image gallery-1"></div>
+                <div class="gallery-caption">Frozen Christmas Streets</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image gallery-2"></div>
+                <div class="gallery-caption">Giant Illuminated Trees</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image gallery-3"></div>
+                <div class="gallery-caption">Chrome Ornaments</div>
+            </div>
+            <div class="gallery-item gallery-wide">
+                <div class="gallery-image gallery-4"></div>
+                <div class="gallery-caption">Luxurious Gifts</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image gallery-5"></div>
+                <div class="gallery-caption">Snow-Covered Architecture</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image gallery-6"></div>
+                <div class="gallery-caption">Velvet Ribbons</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="community-section">
+        <canvas id="community-canvas"></canvas>
+        <div class="community-content">
+            <h2 class="community-title">THE SEASON IS BETTER TOGETHER</h2>
+            <div class="community-emblem">
+                <span class="emblem-text">MISTLEMASS</span>
+            </div>
+            <p class="community-subtitle">MISTLEMASS COMMUNITY</p>
+            <div class="community-buttons">
+                <a href="https://x.com" target="_blank" rel="noopener" class="btn btn-social">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                    FOLLOW ON X
+                </a>
+                <a href="https://t.me" target="_blank" rel="noopener" class="btn btn-social">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                    JOIN TELEGRAM
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3 class="footer-logo">MISTLEMASS</h3>
+                <p class="footer-tagline">MAKE EVERY DAY FEEL LIKE CHRISTMAS</p>
+            </div>
+            <nav class="footer-nav">
+                <a href="#hero">HOME</a>
+                <a href="#experience">THE EXPERIENCE</a>
+                <a href="#countdown">COUNTDOWN</a>
+                <a href="#gifts">GIFTS</a>
+                <a href="#token">TOKEN</a>
+                <a href="#community">COMMUNITY</a>
+            </nav>
+            <div class="footer-social">
+                <a href="https://x.com" target="_blank" rel="noopener" aria-label="X">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                </a>
+                <a href="https://t.me" target="_blank" rel="noopener" aria-label="Telegram">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>A CHRISTMAS UNIVERSE BY MISTLEMASS</p>
+        </div>
+    </footer>
+
+    <!-- Copy Notification -->
+    <div id="copy-notification" class="copy-notification">
+        <span>Contract address copied!</span>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
