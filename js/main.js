@@ -921,31 +921,36 @@ function animateHero() {
     // Animate ornaments
     heroOrnaments.forEach((ornament, i) => {
         const data = ornament.userData;
-        ornament.position.y += Math.sin(time * data.floatSpeed + data.offset) * 0.01;
-        ornament.rotation.y += data.rotationSpeed;
-        ornament.rotation.x = Math.sin(time * 0.15 + i) * 0.08;
+        if (data && data.floatSpeed) {
+            ornament.position.y += Math.sin(time * data.floatSpeed + data.offset) * 0.01;
+            ornament.rotation.y += data.rotationSpeed;
+            ornament.rotation.x = Math.sin(time * 0.15 + i) * 0.08;
+        }
     });
 
     // Animate snow
-    if (heroSnow) {
+    if (heroSnow && heroSnow.geometry && heroSnow.geometry.attributes.position) {
         const positions = heroSnow.geometry.attributes.position.array;
         const velocities = heroSnow.userData.velocities;
 
-        for (let i = 0; i < positions.length / 3; i++) {
-            const v = velocities[i];
-            v.wobble += v.wobbleSpeed;
-            
-            positions[i * 3] += v.x + Math.sin(v.wobble) * v.wobbleAmp + state.mouseX * 0.025;
-            positions[i * 3 + 1] += v.y;
-            positions[i * 3 + 2] += v.z + Math.cos(v.wobble * 0.7) * v.wobbleAmp;
+        if (velocities && velocities.length > 0) {
+            for (let i = 0; i < positions.length / 3; i++) {
+                const v = velocities[i];
+                if (!v) continue;
+                v.wobble += v.wobbleSpeed;
+                
+                positions[i * 3] += v.x + Math.sin(v.wobble) * v.wobbleAmp + state.mouseX * 0.025;
+                positions[i * 3 + 1] += v.y;
+                positions[i * 3 + 2] += v.z + Math.cos(v.wobble * 0.7) * v.wobbleAmp;
 
-            if (positions[i * 3 + 1] < 0) {
-                positions[i * 3 + 1] = 60;
-                positions[i * 3] = (Math.random() - 0.5) * 100;
-                positions[i * 3 + 2] = (Math.random() - 0.5) * 100;
+                if (positions[i * 3 + 1] < 0) {
+                    positions[i * 3 + 1] = 60;
+                    positions[i * 3] = (Math.random() - 0.5) * 100;
+                    positions[i * 3 + 2] = (Math.random() - 0.5) * 100;
+                }
             }
+            heroSnow.geometry.attributes.position.needsUpdate = true;
         }
-        heroSnow.geometry.attributes.position.needsUpdate = true;
     }
     
     // Animate dust
@@ -1187,23 +1192,26 @@ function animateExperience() {
     });
 
     // Snow
-    if (expSnow) {
+    if (expSnow && expSnow.geometry && expSnow.geometry.attributes.position) {
         const positions = expSnow.geometry.attributes.position.array;
         const velocities = expSnow.userData.velocities;
 
-        for (let i = 0; i < positions.length / 3; i++) {
-            const v = velocities[i];
-            v.wobble += v.wobbleSpeed;
-            
-            positions[i * 3] += v.x + Math.sin(v.wobble) * v.wobbleAmp + state.mouseX * 0.02;
-            positions[i * 3 + 1] += v.y;
-            positions[i * 3 + 2] += v.z + Math.cos(v.wobble) * v.wobbleAmp;
+        if (velocities && velocities.length > 0) {
+            for (let i = 0; i < positions.length / 3; i++) {
+                const v = velocities[i];
+                if (!v) continue;
+                v.wobble += v.wobbleSpeed;
+                
+                positions[i * 3] += v.x + Math.sin(v.wobble) * v.wobbleAmp + state.mouseX * 0.02;
+                positions[i * 3 + 1] += v.y;
+                positions[i * 3 + 2] += v.z + Math.cos(v.wobble) * v.wobbleAmp;
 
-            if (positions[i * 3 + 1] < 0) {
-                positions[i * 3 + 1] = 60;
+                if (positions[i * 3 + 1] < 0) {
+                    positions[i * 3 + 1] = 60;
+                }
             }
+            expSnow.geometry.attributes.position.needsUpdate = true;
         }
-        expSnow.geometry.attributes.position.needsUpdate = true;
     }
 
     expRenderer.render(expScene, expCamera);
@@ -1259,23 +1267,26 @@ function animateCommunity() {
 
     const time = commClock.getElapsedTime();
 
-    if (commSnow) {
+    if (commSnow && commSnow.geometry && commSnow.geometry.attributes.position) {
         const positions = commSnow.geometry.attributes.position.array;
         const velocities = commSnow.userData.velocities;
 
-        for (let i = 0; i < positions.length / 3; i++) {
-            const v = velocities[i];
-            v.wobble += v.wobbleSpeed;
-            
-            positions[i * 3] += v.x + Math.sin(v.wobble) * v.wobbleAmp;
-            positions[i * 3 + 1] += v.y;
-            positions[i * 3 + 2] += v.z + Math.cos(v.wobble) * v.wobbleAmp;
+        if (velocities && velocities.length > 0) {
+            for (let i = 0; i < positions.length / 3; i++) {
+                const v = velocities[i];
+                if (!v) continue;
+                v.wobble += v.wobbleSpeed;
+                
+                positions[i * 3] += v.x + Math.sin(v.wobble) * v.wobbleAmp;
+                positions[i * 3 + 1] += v.y;
+                positions[i * 3 + 2] += v.z + Math.cos(v.wobble) * v.wobbleAmp;
 
-            if (positions[i * 3 + 1] < -30) {
-                positions[i * 3 + 1] = 30;
+                if (positions[i * 3 + 1] < -30) {
+                    positions[i * 3 + 1] = 30;
+                }
             }
+            commSnow.geometry.attributes.position.needsUpdate = true;
         }
-        commSnow.geometry.attributes.position.needsUpdate = true;
     }
 
     commRenderer.render(commScene, commCamera);
@@ -1394,6 +1405,8 @@ class SoundToggle {
 class Navigation {
     constructor() {
         this.navbar = document.getElementById('navbar');
+        this.mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        this.navLinks = document.querySelector('.nav-links');
         this.init();
     }
 
@@ -1406,12 +1419,25 @@ class Navigation {
             }
         });
 
+        // Mobile menu toggle
+        if (this.mobileMenuBtn && this.navLinks) {
+            this.mobileMenuBtn.addEventListener('click', () => {
+                this.mobileMenuBtn.classList.toggle('active');
+                this.navLinks.classList.toggle('active');
+            });
+        }
+
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', (e) => {
                 e.preventDefault();
                 const target = document.querySelector(anchor.getAttribute('href'));
                 if (target) {
                     target.scrollIntoView({ behavior: 'smooth' });
+                    // Close mobile menu after click
+                    if (this.mobileMenuBtn && this.navLinks) {
+                        this.mobileMenuBtn.classList.remove('active');
+                        this.navLinks.classList.remove('active');
+                    }
                 }
             });
         });
