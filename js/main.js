@@ -844,19 +844,20 @@ function createMountains() {
         metalness: 0.0
     });
     
-    // REDUCED from 7 to 4 mountains
-    for (let i = 0; i < 4; i++) {
+    // REDUCED from 7 to 3 mountains, positioned away from camera
+    for (let i = 0; i < 3; i++) {
         const height = 15 + Math.random() * 20;
         const radius = 12 + Math.random() * 15;
         const geometry = new THREE.ConeGeometry(radius, height, 6);
         const mountain = new THREE.Mesh(geometry, mountainMaterial);
         
-        const angle = (i / 4) * Math.PI * 2;
-        const distance = 50 + Math.random() * 30;
+        // Position mountains behind the tree, away from camera
+        const angle = (i / 3) * Math.PI * 2 + Math.PI / 6; // Offset to avoid front
+        const distance = 60 + Math.random() * 30;
         mountain.position.set(
             Math.cos(angle) * distance,
             height / 2 - 5,
-            Math.sin(angle) * distance - 30
+            Math.sin(angle) * distance - 50 // Further back
         );
         
         heroScene.add(mountain);
